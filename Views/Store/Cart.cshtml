@@ -1,0 +1,88 @@
+@model IEnumerable<PCStoreManagement.Controllers.CartItemViewModel>
+
+<div class="container mt-4">
+    <h2 class="text-success mb-4"><b>Giỏ Hàng Của Bạn</b></h2>
+
+    <div class="row">
+        <div class="col-md-7">
+            <div class="card shadow-sm p-3 mb-4">
+                <div asp-validation-summary="ModelOnly" class="text-danger fw-bold mb-3"></div>
+                
+                @if (Model == null || !Model.Any())
+                {
+                    <div class="alert alert-warning mb-0">Giỏ hàng đang trống. Vui lòng quay lại trang chủ để chọn máy tính!</div>
+                }
+                else
+                {
+                    <table class="table align-middle">
+                        <thead>
+                            <tr>
+                                <th>Sản phẩm</th>
+                                <th>Giá bán</th>
+                                <th>Số lượng</th>
+                                <th>Kho khả dụng</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td><strong>@item.Title</strong></td>
+                                    <td class="text-danger fw-bold">@item.Price.ToString("N0") VNĐ</td>
+                                    <td><span class="badge bg-secondary p-2">@item.Quantity</span></td>
+                                    <td><span class="badge bg-info text-dark">Còn @item.StockAvailable máy</span></td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                }
+            </div>
+        </div>
+
+        <div class="col-md-5">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0 fw-bold">Thông Tin Nhận Hàng & Thanh Toán</h5>
+                </div>
+                <div class="card-body">
+                    <form asp-action="Checkout" method="post">
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Tên khách hàng</label>
+                            <input name="CustomerName" class="form-control" required placeholder="Nguyễn Văn A" />
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Số điện thoại</label>
+                            <input name="Phone" class="form-control" required placeholder="Ví dụ: 0912345678" />
+                            <div class="form-text text-muted">Hệ thống sẽ chặn nếu chứa chữ hoặc sai số lượng số.</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Email</label>
+                            <input name="Email" type="email" class="form-control" required placeholder="abc@gmail.com" />
+                            <div class="form-text text-muted">Bắt buộc phải đúng định dạng Email (có @@ và tên miền).</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Địa chỉ giao hàng</label>
+                            <input name="ShippingAddress" class="form-control" required placeholder="Số nhà, tên đường, thành phố..." />
+                        </div>
+
+                        @if (Model != null && Model.Any())
+                        {
+                            <button type="submit" class="btn btn-danger w-100 fw-bold py-2 mt-2">
+                                <i class="bi bi-credit-card"></i> XÁC NHẬN ĐẶT HÀNG TRỰC TUYẾN
+                            </button>
+                        }
+                        else
+                        {
+                            <button type="submit" class="btn btn-danger w-100 fw-bold py-2 mt-2" disabled>
+                                <i class="bi bi-credit-card"></i> XÁC NHẬN ĐẶT HÀNG TRỰC TUYẾN
+                            </button>
+                        }
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

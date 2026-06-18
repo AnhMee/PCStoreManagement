@@ -1,0 +1,30 @@
+<div class="container mt-4" style="max-width: 600px;">
+    <div class="card shadow">
+        <div class="card-header bg-info text-white">
+            <h4 class="mb-0"><b>Nhập Kho Mã Số Serial Thiết Bị</b></h4>
+        </div>
+        <div class="card-body">
+            <h5 class="text-secondary mb-3">Sản phẩm: <span class="text-dark fw-bold">@ViewBag.ComputerTitle</span></h5>
+            
+            <form asp-action="AddSerials" method="post">
+                <input type="hidden" name="computerId" value="@ViewBag.ComputerId" />
+                
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3 fw-bold"></div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Danh sách số Serial nhập kho</label>
+                    <textarea name="serialsInput" class="form-control" rows="6" placeholder="Mỗi dòng nhập một mã số Serial hoặc tách nhau bằng dấu phẩy. Ví dụ:
+SN-DELL001
+SN-DELL002
+SN-DELL003"></textarea>
+                    <div class="form-text text-muted">Hệ thống sẽ tự động bẫy lỗi nếu phát hiện mã bị trùng lặp toàn hệ thống.</div>
+                </div>
+
+                <div class="d-flex gap-2 justify-content-end">
+                    <a asp-action="Index" class="btn btn-secondary">Hủy bỏ</a>
+                    <button type="submit" class="btn btn-info text-white">Xác Nhận Nhập Kho</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

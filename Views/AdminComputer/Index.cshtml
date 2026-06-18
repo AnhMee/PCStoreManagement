@@ -1,0 +1,73 @@
+@model IEnumerable<PCStoreManagement.Models.Computer>
+
+<div class="container mt-4">
+    <div class="card border-0 shadow-sm rounded-3">
+        <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center py-3 px-4">
+            <h4 class="mb-0 fw-bold"><i class="bi bi-cpu-fill text-warning"></i> Hệ Thống Quản Trị Kho & Sản Phẩm</h4>
+            <a asp-action="Create" class="btn btn-warning fw-bold shadow-sm"><i class="bi bi-plus-circle-fill"></i> Thêm Sản Phẩm Mới</a>
+        </div>
+        <div class="card-body p-4">
+            
+            @if (TempData["Message"] != null)
+            {
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    <i class="bi bi-check-circle-fill"></i> @TempData["Message"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            }
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle border border-light-subtle">
+                    <thead class="table-light text-secondary text-uppercase small fw-bold">
+                        <tr>
+                            <th scope="col" class="ps-4">Hình ảnh</th>
+                            <th scope="col">Tên Thiết Bị / Linh Kiện</th>
+                            <th scope="col">Danh Mục</th>
+                            <th scope="col">Đơn Giá Hiện Tại</th>
+                            <th scope="col">Chế Độ Bảo Hành</th>
+                            <th scope="col" class="text-center pe-4">Hành Động Đặc Thù</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td class="ps-4">
+                                    <div class="bg-light rounded p-1 d-inline-block">
+                                        <img src="@(string.IsNullOrEmpty(item.Image_URL) ? "https://placehold.co/80?text=No+Img" : item.Image_URL)" 
+                                             alt="Product Image" style="width: 50px; height: 50px; object-fit: contain;" />
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="fw-bold text-dark d-block">@item.Title</span>
+                                    <small class="text-muted">Mã định danh: #@item.Id</small>
+                                </td>
+                                <td><span class="badge bg-secondary-subtle text-secondary px-2 py-1">@item.Category?.Name</span></td>
+                                <td><span class="text-danger fw-bold">@item.Price.ToString("N0") VNĐ</span></td>
+                                <td><i class="bi bi-clock-history"></i> @item.WarrantyMonths tháng chính hãng</td>
+                                <td class="text-center pe-4">
+                                    <div class="d-flex gap-2 justify-content-center">
+                                        <a asp-action="AddSerials" asp-route-id="@item.Id" class="btn btn-sm btn-info text-white fw-bold px-3 rounded-pill">
+                                            <i class="bi bi-box-seam-fill"></i> Nhập Kho Serial
+                                        </a>
+
+                                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning text-dark fw-bold px-3 rounded-pill">
+                                            <i class="bi bi-pencil-square"></i> Sửa
+                                        </a>
+
+                                        <form asp-action="Delete" asp-route-id="@item.Id" method="post" onsubmit="return confirm('Hệ thống sẽ bẫy lỗi và chuyển sang xóa mềm nếu sản phẩm đã phát sinh lịch sử tài chính. Bạn có chắc chắn muốn thực hiện?');">
+                                            <button type="submit" class="btn btn-sm btn-outline-danger fw-bold px-3 rounded-pill">
+                                                <i class="bi bi-trash3-fill"></i> Xóa
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+</div>

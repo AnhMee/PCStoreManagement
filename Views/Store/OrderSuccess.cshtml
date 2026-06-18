@@ -1,0 +1,31 @@
+@model PCStoreManagement.Models.Order
+
+<div class="container mt-5" style="max-width: 700px;">
+    <div class="card border-success shadow">
+        <div class="card-body text-center p-5">
+            <div class="text-success mb-3" style="font-size: 4rem;">
+                <i class="bi bi-check-circle-fill"></i>
+            </div>
+            <h2 class="text-success fw-bold">ĐẶT HÀNG THÀNH CÔNG!</h2>
+            <p class="text-muted">Cảm ơn bạn đã mua sắm tại PC-Store. Đơn hàng của bạn đã được ghi nhận trên hệ thống với trạng thái <b>"Chờ xử lý"</b>[cite: 23].</p>
+            <hr />
+            
+            <h5 class="text-start fw-bold mb-3 text-secondary">Tóm Tắt Đơn Hàng #@Model.Id</h5>
+            <ul class="list-group list-group-flush text-start mb-4">
+                <li class="list-group-item"><b>Khách hàng:</b> @Model.CustomerName</li>
+                <li class="list-group-item"><b>Số điện thoại:</b> @Model.Phone</li>
+                <li class="list-group-item"><b>Địa chỉ nhận hàng:</b> @Model.ShippingAddress</li>
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <b>Tổng tiền thanh toán:</b>
+                    <span class="text-danger fw-bold h5 mb-0">@Model.TotalPrice.ToString("N0") VNĐ</span>
+                </li>
+            </ul>
+
+            <div class="alert alert-info text-start small">
+                <i class="bi bi-shield-check"></i> <b>Lưu ý bảo hành:</b> Mã số Serial độc nhất của từng thiết bị đã được tự động đồng bộ vào chi tiết hóa đơn điện tử của bạn để phục vụ công tác tra cứu bảo hành chính hãng sau này[cite: 29].
+            </div>
+
+            <a asp-action="Index" class="btn btn-outline-primary mt-3"><i class="bi bi-house"></i> Tiếp tục mua sắm</a>
+        </div>
+    </div>
+</div>
